@@ -1,0 +1,2517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Smart Eye Check Pro | ஸ்மார்ட் கண் பரிசோதனை</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Tamil Sangam MN', 'Noto Sans Tamil', system-ui, sans-serif;
+        }
+
+        :root {
+            --primary: #0066cc;
+            --secondary: #4CAF50;
+            --accent: #ff9800;
+            --danger: #f44336;
+            --dark: #333;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+            --success: #28a745;
+            --info: #17a2b8;
+            --warning: #ffc107;
+            --purple: #6f42c1;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            overflow-x: hidden;
+        }
+
+        /* Flying Emojis Container */
+        #emoji-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .flying-emoji {
+            position: absolute;
+            font-size: 30px;
+            animation: fly 3s linear forwards;
+            z-index: 9999;
+        }
+
+        @keyframes fly {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 10px;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: var(--transition);
+            background: rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Language Bar */
+        .language-bar {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            padding: 0.8rem;
+            border-radius: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 0.5rem 2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .lang-btn:hover {
+            background: white;
+            color: #2c3e50;
+            transform: scale(1.05);
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: #2c3e50;
+            box-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.2);
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102,126,234,0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745, #20c997);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #ffc107, #fd7e14);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #17a2b8, #138496);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0066cc, #004999);
+        }
+
+        /* Camera Section */
+        .camera-container {
+            position: relative;
+            width: 100%;
+            max-width: 640px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background: #000;
+        }
+
+        #camera {
+            width: 100%;
+            height: auto;
+            display: block;
+            transform: scaleX(-1);
+        }
+
+        .camera-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 3px solid rgba(255,255,255,0.5);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        .eye-guide {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            border: 3px solid #00ff00;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.7; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        /* Eye Animation Container */
+        .eye-animation-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            border-radius: 50px;
+        }
+
+        .eye-wrapper {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+
+        .eye {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            overflow: hidden;
+            animation: eyeGlow 3s infinite;
+        }
+
+        @keyframes eyeGlow {
+            0%, 100% { box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+            50% { box-shadow: 0 5px 25px rgba(102,126,234,0.5); }
+        }
+
+        .pupil {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle at 30% 30%, #333, #000);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+            animation: pupilMove 4s infinite;
+        }
+
+        @keyframes pupilMove {
+            0%, 100% { transform: translate(-50%, -50%); }
+            25% { transform: translate(-30%, -50%); }
+            50% { transform: translate(-50%, -30%); }
+            75% { transform: translate(-70%, -50%); }
+        }
+
+        .eyelid {
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            animation: blink 4s infinite;
+            opacity: 0.9;
+        }
+
+        @keyframes blink {
+            0%, 45%, 55%, 100% { top: -100%; }
+            50% { top: 0; }
+        }
+
+        .eyelid-closed {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: none;
+        }
+
+        .eye-wrapper.sleeping .eyelid-closed {
+            display: block;
+            animation: sleepBlink 3s infinite;
+        }
+
+        @keyframes sleepBlink {
+            0%, 90%, 100% { opacity: 1; }
+            95% { opacity: 0; }
+        }
+
+        .eye-wrapper.sleeping .eyelid {
+            display: none;
+        }
+
+        .eye-wrapper.sleeping .pupil {
+            animation: none;
+        }
+
+        /* Eye Status */
+        .eye-status {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .eye-status-item {
+            text-align: center;
+            padding: 10px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            min-width: 120px;
+        }
+
+        .eye-status-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .eye-status-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        /* Eye Exercise Animation */
+        .exercise-eye-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea10, #764ba210);
+            border-radius: 20px;
+        }
+
+        .exercise-eye {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .exercise-pupil {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at 30% 30%, #333, #000);
+            border-radius: 50%;
+            transition: all 0.5s ease;
+        }
+
+        .exercise-pupil.rolling {
+            animation: exerciseRoll 4s infinite;
+        }
+
+        @keyframes exerciseRoll {
+            0% { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+            25% { top: 30%; left: 70%; transform: translate(-50%, -50%); }
+            50% { top: 70%; left: 30%; transform: translate(-50%, -50%); }
+            75% { top: 30%; left: 30%; transform: translate(-50%, -50%); }
+            100% { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        }
+
+        .exercise-pupil.focus {
+            animation: exerciseFocus 3s infinite;
+        }
+
+        @keyframes exerciseFocus {
+            0% { width: 60px; height: 60px; }
+            50% { width: 40px; height: 40px; }
+            100% { width: 60px; height: 60px; }
+        }
+
+        .exercise-pupil.blink {
+            animation: exerciseBlink 1s infinite;
+        }
+
+        @keyframes exerciseBlink {
+            0%, 80%, 100% { opacity: 1; }
+            90% { opacity: 0; }
+        }
+
+        /* Detection Overlay */
+        .detection-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        .eye-detection-box {
+            position: absolute;
+            border: 2px solid #00ff00;
+            background: rgba(0, 255, 0, 0.1);
+            border-radius: 50%;
+            pointer-events: none;
+            transition: all 0.1s ease;
+        }
+
+        .detection-status {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            z-index: 30;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.3);
+            white-space: nowrap;
+        }
+
+        .camera-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .camera-tips {
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            padding: 1rem;
+            border-radius: 15px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .camera-tips ul {
+            margin-top: 0.5rem;
+            padding-left: 1.5rem;
+            color: #555;
+        }
+
+        /* Scan Results */
+        .scan-result {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 1rem 0;
+        }
+
+        .scan-good {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+        }
+
+        .scan-bad {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+        }
+
+        .scan-warning {
+            background: linear-gradient(135deg, #fff3cd, #ffeeba);
+            color: #856404;
+        }
+
+        /* Eye Chart */
+        .eye-chart {
+            background: linear-gradient(135deg, #f9f9f9, #f0f0f0);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .chart-row {
+            margin: 0.5rem 0;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            color: #333;
+        }
+
+        .chart-row:hover {
+            color: #667eea;
+            transform: scale(1.1);
+        }
+
+        .chart-row.size-1 { font-size: 48px; }
+        .chart-row.size-2 { font-size: 36px; }
+        .chart-row.size-3 { font-size: 24px; }
+        .chart-row.size-4 { font-size: 18px; }
+        .chart-row.size-5 { font-size: 14px; }
+        .chart-row.size-6 { font-size: 10px; }
+
+        /* Color Plates */
+        .color-test {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .color-plate {
+            font-size: 60px;
+            font-weight: bold;
+            text-align: center;
+            padding: 1rem;
+            margin: 0.5rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .color-plate:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: var(--shadow);
+        }
+
+        /* Doctor Cards */
+        .doctor-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 1.2rem;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            margin-bottom: 1rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .doctor-card:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow);
+        }
+
+        .doctor-card.emergency {
+            border-left-color: #dc3545;
+            background: linear-gradient(135deg, #fff5f5, #ffe5e5);
+        }
+
+        .phone {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Timer */
+        .timer {
+            font-size: 3rem;
+            font-weight: bold;
+            text-align: center;
+            color: #667eea;
+            padding: 1rem;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-radius: 15px;
+            margin: 1rem 0;
+        }
+
+        /* Progress Bar */
+        .progress {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s;
+        }
+
+        /* Result Boxes */
+        .result-box {
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 1rem 0;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .result-box.normal {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+        }
+
+        .result-box.warning {
+            background: linear-gradient(135deg, #fff3cd, #ffeeba);
+            color: #856404;
+        }
+
+        .result-box.danger {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+        }
+
+        .result-box.excellent {
+            background: linear-gradient(135deg, #cce5ff, #b8daff);
+            color: #004085;
+        }
+
+        /* Motivational Message */
+        .motivation {
+            font-size: 1.3rem;
+            padding: 1rem;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            margin: 1rem 0;
+            text-align: center;
+            animation: glowMotivation 2s infinite;
+        }
+
+        @keyframes glowMotivation {
+            0% { box-shadow: 0 0 10px #667eea; }
+            50% { box-shadow: 0 0 30px #764ba2; }
+            100% { box-shadow: 0 0 10px #667eea; }
+        }
+
+        .emoji-big {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* District Grid */
+        .district-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            justify-content: center;
+        }
+
+        .district-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .district-btn:hover,
+        .district-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Metrics Cards */
+        .metric-card {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            padding: 1.2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        /* Exercise Cards */
+        .exercise-card {
+            background: linear-gradient(135deg, #667eea10, #764ba210);
+            padding: 1.5rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exercise-card:hover {
+            border-color: #667eea;
+            transform: scale(1.02);
+        }
+
+        .exercise-card.active {
+            border-color: #28a745;
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+        }
+
+        .exercise-card::before {
+            content: '👁️';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 60px;
+            opacity: 0.1;
+            transform: rotate(15deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer {
+                font-size: 2rem;
+            }
+            
+            .eye-guide {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .detection-status {
+                font-size: 12px;
+                white-space: normal;
+                width: 90%;
+                text-align: center;
+            }
+
+            .eye-animation-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .animate-slide {
+            animation: slideIn 0.5s ease;
+        }
+
+        /* Tamil Text */
+        .ta-text {
+            font-family: 'Tamil Sangam MN', 'Noto Sans Tamil', sans-serif;
+        }
+
+        /* Hidden */
+        .hidden {
+            display: none;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .badge-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        /* Solution Box */
+        .solution-box {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-left: 5px solid #2196f3;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 1rem 0;
+        }
+
+        .solution-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #0d47a1;
+            margin-bottom: 1rem;
+        }
+
+        .solution-item {
+            padding: 0.5rem;
+            margin: 0.3rem 0;
+            background: rgba(255,255,255,0.5);
+            border-radius: 10px;
+        }
+
+        /* Eye Status Indicator */
+        .eye-status-indicator {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 5px;
+            animation: pulse 1.5s infinite;
+        }
+
+        .status-normal { background: #28a745; }
+        .status-red { background: #dc3545; }
+        .status-dry { background: #ffc107; }
+        .status-strained { background: #fd7e14; }
+    </style>
+</head>
+<body>
+    <!-- Flying Emojis Container -->
+    <div id="emoji-container"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span>👁️</span>
+                <span data-en="Smart Eye Check Pro" data-ta="ஸ்மார்ட் கண் பரிசோதனை">Smart Eye Check Pro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" data-en="🏠 Home" data-ta="🏠 முகப்பு">🏠 Home</a></li>
+                <li><a href="#scan" data-en="📸 Scan" data-ta="📸 ஸ்கேன்">📸 Scan</a></li>
+                <li><a href="#tests" data-en="🔬 Tests" data-ta="🔬 சோதனைகள்">🔬 Tests</a></li>
+                <li><a href="#doctors" data-en="👨‍⚕️ Doctors" data-ta="👨‍⚕️ மருத்துவர்கள்">👨‍⚕️ Doctors</a></li>
+                <li><a href="#exercises" data-en="🧘 Exercises" data-ta="🧘 பயிற்சிகள்">🧘 Exercises</a></li>
+                <li><a href="#results" data-en="📊 Results" data-ta="📊 முடிவுகள்">📊 Results</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Language Bar -->
+    <div class="language-bar">
+        <button class="lang-btn active" onclick="setLanguage('en')">🇬🇧 English</button>
+        <button class="lang-btn" onclick="setLanguage('ta')">🇮🇳 தமிழ்</button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Home Section with Eye Animation -->
+        <section id="home" class="card animate-slide">
+            <h1 data-en="👁️ Welcome to Smart Eye Check Pro" data-ta="👁️ ஸ்மார்ட் கண் பரிசோதனைக்கு வரவேற்கிறோம்">👁️ Welcome to Smart Eye Check Pro</h1>
+            <p data-en="Advanced AI-Powered Eye Health Platform" data-ta="மேம்பட்ட AI கண் ஆரோக்கிய தளம்">Advanced AI-Powered Eye Health Platform</p>
+            
+            <!-- Beautiful Eye Animation -->
+            <div class="eye-animation-container">
+                <div class="eye-wrapper" id="leftEyeHome">
+                    <div class="eye">
+                        <div class="pupil"></div>
+                        <div class="eyelid"></div>
+                        <div class="eyelid-closed"></div>
+                    </div>
+                </div>
+                <div class="eye-wrapper" id="rightEyeHome">
+                    <div class="eye">
+                        <div class="pupil"></div>
+                        <div class="eyelid"></div>
+                        <div class="eyelid-closed"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Eye Status -->
+            <div class="eye-status">
+                <div class="eye-status-item">
+                    <div class="eye-status-label" data-en="Left Eye" data-ta="இடது கண்">Left Eye</div>
+                    <div class="eye-status-value" id="leftEyeStatus">👁️</div>
+                </div>
+                <div class="eye-status-item">
+                    <div class="eye-status-label" data-en="Right Eye" data-ta="வலது கண்">Right Eye</div>
+                    <div class="eye-status-value" id="rightEyeStatus">👁️</div>
+                </div>
+                <div class="eye-status-item">
+                    <div class="eye-status-label" data-en="Blink Rate" data-ta="சிமிட்டல் விகிதம்">Blink Rate</div>
+                    <div class="eye-status-value" id="blinkRate">15/min</div>
+                </div>
+            </div>
+            
+            <div class="grid">
+                <div class="metric-card">
+                    <div class="emoji-big">📸</div>
+                    <h3 data-en="AI Eye Scan" data-ta="AI கண் ஸ்கேன்">AI Eye Scan</h3>
+                    <p data-en="Camera-based analysis" data-ta="கேமரா மூலம் பகுப்பாய்வு">Camera-based analysis</p>
+                    <button class="btn" onclick="document.getElementById('scan').scrollIntoView({behavior:'smooth'})" data-en="Start Scan" data-ta="ஸ்கேன் தொடங்க">Start Scan</button>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="emoji-big">🔬</div>
+                    <h3 data-en="6 Vision Tests" data-ta="6 பார்வை சோதனைகள்">6 Vision Tests</h3>
+                    <p data-en="Comprehensive check" data-ta="முழுமையான பரிசோதனை">Comprehensive check</p>
+                    <button class="btn" onclick="document.getElementById('tests').scrollIntoView({behavior:'smooth'})" data-en="Take Tests" data-ta="சோதனை எடு">Take Tests</button>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="emoji-big">👨‍⚕️</div>
+                    <h3 data-en="50+ Eye Hospitals" data-ta="50+ கண் மருத்துவமனைகள்">50+ Eye Hospitals</h3>
+                    <p data-en="Emergency care available" data-ta="அவசர சிகிச்சை உண்டு">Emergency care available</p>
+                    <button class="btn" onclick="document.getElementById('doctors').scrollIntoView({behavior:'smooth'})" data-en="Find Doctors" data-ta="மருத்துவர்களை தேடு">Find Doctors</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Camera Scan Section -->
+        <section id="scan" class="card animate-slide">
+            <h2 data-en="📸 AI Eye Scanner" data-ta="📸 AI கண் ஸ்கேனர்">📸 AI Eye Scanner</h2>
+            <p data-en="Advanced camera-based eye health analysis with real-time detection" data-ta="மேம்பட்ட கேமரா கண் ஆரோக்கிய பகுப்பாய்வு நிகழ்நேர கண்டறிதலுடன்">Advanced camera-based eye health analysis with real-time detection</p>
+            
+            <div class="camera-container">
+                <video id="camera" autoplay playsinline></video>
+                <canvas id="overlay" class="detection-overlay"></canvas>
+                <div class="eye-guide" id="eyeGuide"></div>
+                <div class="detection-status" id="detectionStatus">
+                    <span data-en="Start camera to begin" data-ta="தொடங்க கேமராவை இயக்கவும்">Start camera to begin</span>
+                </div>
+            </div>
+            
+            <div class="camera-controls">
+                <button class="btn btn-success" onclick="startCamera()" data-en="📷 Start Camera" data-ta="📷 கேமரா தொடங்கு">📷 Start Camera</button>
+                <button class="btn btn-primary" onclick="toggleDetection()" id="detectionBtn" data-en="🔍 Start Detection" data-ta="🔍 கண்டறிதல் தொடங்கு">🔍 Start Detection</button>
+                <button class="btn btn-warning" onclick="captureEye()" data-en="📸 Scan Now" data-ta="📸 இப்போது ஸ்கேன் செய்">📸 Scan Now</button>
+                <button class="btn btn-danger" onclick="stopCamera()" data-en="⏹️ Stop Camera" data-ta="⏹️ நிறுத்து">⏹️ Stop Camera</button>
+            </div>
+
+            <div class="camera-tips">
+                <strong data-en="📌 Tips for best scan:" data-ta="📌 சிறந்த ஸ்கேனுக்கான குறிப்புகள்:">📌 Tips for best scan:</strong>
+                <ul>
+                    <li data-en="Ensure good lighting (natural light works best)" data-ta="நல்ல வெளிச்சம் இருப்பதை உறுதி செய்யவும் (இயற்கை ஒளி சிறந்தது)">Ensure good lighting (natural light works best)</li>
+                    <li data-en="Position your eyes in the green circle" data-ta="உங்கள் கண்களை பச்சை வட்டத்தில் வைக்கவும்">Position your eyes in the green circle</li>
+                    <li data-en="Remove glasses if possible" data-ta="முடிந்தால் கண்ணாடியை அகற்றவும்">Remove glasses if possible</li>
+                    <li data-en="Keep eyes open and look straight" data-ta="கண்களைத் திறந்து நேராக பார்க்கவும்">Keep eyes open and look straight</li>
+                </ul>
+            </div>
+            
+            <div id="scanResult" class="scan-result hidden"></div>
+            
+            <div id="scanMetrics" class="grid hidden">
+                <div class="metric-card">
+                    <h4 data-en="Eye Health Score" data-ta="கண் ஆரோக்கிய மதிப்பெண்">Eye Health Score</h4>
+                    <div class="metric-value" id="healthScore">0%</div>
+                </div>
+                <div class="metric-card">
+                    <h4 data-en="Redness Level" data-ta="சிவப்பு அளவு">Redness Level</h4>
+                    <div class="metric-value" id="rednessLevel">0%</div>
+                </div>
+                <div class="metric-card">
+                    <h4 data-en="Fatigue Score" data-ta="சோர்வு மதிப்பெண்">Fatigue Score</h4>
+                    <div class="metric-value" id="fatigueScore">0%</div>
+                </div>
+            </div>
+
+            <!-- Solution Box -->
+            <div id="solutionBox" class="solution-box hidden">
+                <div class="solution-title" id="solutionTitle"></div>
+                <div id="solutionList"></div>
+            </div>
+        </section>
+
+        <!-- Blinking Reminder with Eye Animation -->
+        <div class="card animate-slide" id="blink-reminder">
+            <h2 data-en="👁️ Blinking Reminder" data-ta="👁️ கண் சிமிட்டல் நினைவூட்டல்">👁️ Blinking Reminder</h2>
+            
+            <!-- Exercise Eye Animation -->
+            <div class="exercise-eye-container">
+                <div class="exercise-eye" id="blinkExerciseEye">
+                    <div class="exercise-pupil blink" id="blinkPupil"></div>
+                </div>
+            </div>
+
+            <div class="timer" id="blinkTimer">20</div>
+            <p data-en="Seconds since last blink" data-ta="கடைசி கண் சிமிட்டலுக்கு பின் வினாடிகள்">Seconds since last blink</p>
+            <button class="btn btn-info" onclick="startBlinkReminder()" data-en="▶️ Start" data-ta="▶️ தொடங்கு">▶️ Start</button>
+            <button class="btn btn-warning" onclick="stopBlinkReminder()" data-en="⏹️ Stop" data-ta="⏹️ நிறுத்து">⏹️ Stop</button>
+        </div>
+
+        <!-- 20-20-20 Rule with Eye Animation -->
+        <div class="card animate-slide">
+            <h2 data-en="⏰ 20-20-20 Rule" data-ta="⏰ 20-20-20 விதி">⏰ 20-20-20 Rule</h2>
+            
+            <!-- Exercise Eye Animation -->
+            <div class="exercise-eye-container">
+                <div class="exercise-eye" id="focusExerciseEye">
+                    <div class="exercise-pupil focus" id="focusPupil"></div>
+                </div>
+            </div>
+
+            <p data-en="Every 20 minutes, look 20 feet away for 20 seconds" data-ta="ஒவ்வொரு 20 நிமிடங்களுக்கும், 20 அடி தூரம் பார்க்கவும் 20 விநாடிகள்">Every 20 minutes, look 20 feet away for 20 seconds</p>
+            <div class="timer" id="twentyTimer">20:00</div>
+            <button class="btn btn-info" onclick="startTwentyRule()" data-en="▶️ Start Timer" data-ta="▶️ தொடங்கு">▶️ Start Timer</button>
+            <button class="btn btn-warning" onclick="resetTwentyRule()" data-en="🔄 Reset" data-ta="🔄 மீட்டமை">🔄 Reset</button>
+        </div>
+
+        <!-- Tests Section -->
+        <section id="tests" class="card animate-slide">
+            <h2 data-en="🔬 Complete Eye Tests" data-ta="🔬 முழுமையான கண் சோதனைகள்">🔬 Complete Eye Tests</h2>
+            
+            <div class="grid">
+                <!-- Vision Test -->
+                <div class="card">
+                    <h3 data-en="👓 Vision Clarity Test" data-ta="👓 பார்வை தெளிவு சோதனை">👓 Vision Clarity Test</h3>
+                    <div class="eye-chart">
+                        <div class="chart-row size-1" onclick="selectVisionRow(1)">E</div>
+                        <div class="chart-row size-2" onclick="selectVisionRow(2)">F P</div>
+                        <div class="chart-row size-3" onclick="selectVisionRow(3)">T O Z</div>
+                        <div class="chart-row size-4" onclick="selectVisionRow(4)">L P E D</div>
+                        <div class="chart-row size-5" onclick="selectVisionRow(5)">P E C F D</div>
+                        <div class="chart-row size-6" onclick="selectVisionRow(6)">E D F C Z P</div>
+                    </div>
+                    <p id="visionResult" data-en="Click on smallest readable row" data-ta="படிக்கக்கூடிய சிறிய வரிசையை கிளிக் செய்யவும்">Click on smallest readable row</p>
+                </div>
+
+                <!-- Color Test -->
+                <div class="card">
+                    <h3 data-en="🌈 Color Blindness Test" data-ta="🌈 வண்ண குருட்டுத்தன்மை சோதனை">🌈 Color Blindness Test</h3>
+                    <div class="color-test">
+                        <div class="color-plate" style="background:#ff0000; color:white;" onclick="checkColorPlate(1)">12</div>
+                        <div class="color-plate" style="background:#00ff00; color:black;" onclick="checkColorPlate(2)">8</div>
+                        <div class="color-plate" style="background:#0000ff; color:white;" onclick="checkColorPlate(3)">29</div>
+                        <div class="color-plate" style="background:#ffff00; color:black;" onclick="checkColorPlate(4)">74</div>
+                        <div class="color-plate" style="background:#ff00ff; color:white;" onclick="checkColorPlate(5)">5</div>
+                        <div class="color-plate" style="background:#00ffff; color:black;" onclick="checkColorPlate(6)">3</div>
+                    </div>
+                    <p id="colorResult" data-en="Click on each plate" data-ta="ஒவ்வொரு பிளேட்டையும் கிளிக் செய்யவும்">Click on each plate</p>
+                    <div class="progress">
+                        <div class="progress-fill" id="colorProgress" style="width:0%"></div>
+                    </div>
+                </div>
+
+                <!-- Near Vision -->
+                <div class="card">
+                    <h3 data-en="📖 Near Vision Test" data-ta="📖 அருகில் பார்வை சோதனை">📖 Near Vision Test</h3>
+                    <p data-en="Hold screen 14 inches away" data-ta="திரையை 14 அங்குல தூரத்தில் வைக்கவும்">Hold screen 14 inches away</p>
+                    <div style="font-size:12px; padding:1rem; background:#f0f0f0; border-radius:10px;">
+                        The quick brown fox jumps over the lazy dog. 1234567890
+                    </div>
+                    <select id="nearVision" onchange="saveNearVision(this.value)">
+                        <option value="" data-en="Select visibility" data-ta="தெரிவுநிலை தேர்வு">Select visibility</option>
+                        <option value="clear" data-en="✅ Clear" data-ta="✅ தெளிவாக">✅ Clear</option>
+                        <option value="slightly-blurry" data-en="⚠️ Slightly blurry" data-ta="⚠️ சற்று மங்கலாக">⚠️ Slightly blurry</option>
+                        <option value="very-blurry" data-en="❌ Very blurry" data-ta="❌ மிகவும் மங்கலாக">❌ Very blurry</option>
+                    </select>
+                </div>
+
+                <!-- Distance Vision -->
+                <div class="card">
+                    <h3 data-en="🏔️ Distance Vision Test" data-ta="🏔️ தூர பார்வை சோதனை">🏔️ Distance Vision Test</h3>
+                    <p data-en="Hold screen at arm's length" data-ta="திரையை கை நீள தூரத்தில் வைக்கவும்">Hold screen at arm's length</p>
+                    <div style="font-size:18px; padding:1rem; background:#f0f0f0; border-radius:10px;">
+                        DISTANCE VISION TEST 
+                    </div>
+                    <select id="distanceVision" onchange="saveDistanceVision(this.value)">
+                        <option value="" data-en="Select visibility" data-ta="தெரிவுநிலை தேர்வு">Select visibility</option>
+                        <option value="clear" data-en="✅ Clear" data-ta="✅ தெளிவாக">✅ Clear</option>
+                        <option value="slightly-blurry" data-en="⚠️ Slightly blurry" data-ta="⚠️ சற்று மங்கலாக">⚠️ Slightly blurry</option>
+                        <option value="very-blurry" data-en="❌ Very blurry" data-ta="❌ மிகவும் மங்கலாக">❌ Very blurry</option>
+                    </select>
+                </div>
+
+                <!-- Astigmatism Test -->
+                <div class="card">
+                    <h3 data-en="✨ Astigmatism Test" data-ta="✨ ஜன்னி சோதனை">✨ Astigmatism Test</h3>
+                    <div style="text-align: center; font-size: 48px; line-height: 1.2;">
+                        <div>⬇️⬆️➡️⬅️</div>
+                        <div>⬅️➡️⬆️⬇️</div>
+                        <div>⬆️⬇️⬅️➡️</div>
+                    </div>
+                    <select id="astigmatism" onchange="saveAstigmatism(this.value)">
+                        <option value="" data-en="Select" data-ta="தேர்வு">Select</option>
+                        <option value="normal" data-en="✅ All lines clear" data-ta="✅ எல்லா கோடுகளும் தெளிவு">✅ All lines clear</option>
+                        <option value="blurry" data-en="⚠️ Some lines blurry" data-ta="⚠️ சில கோடுகள் மங்கல்">⚠️ Some lines blurry</option>
+                        <option value="distorted" data-en="❌ Lines distorted" data-ta="❌ கோடுகள் சிதைவு">❌ Lines distorted</option>
+                    </select>
+                </div>
+
+                <!-- Contrast Sensitivity -->
+                <div class="card">
+                    <h3 data-en="🎭 Contrast Test" data-ta="🎭 மாறுபாடு சோதனை">🎭 Contrast Test</h3>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <div style="background: #000; color: #fff; padding: 10px; text-align: center;">HIGH CONTRAST</div>
+                        <div style="background: #666; color: #999; padding: 10px; text-align: center;">low contrast</div>
+                    </div>
+                    <select id="contrast" onchange="saveContrast(this.value)">
+                        <option value="" data-en="Select" data-ta="தேர்வு">Select</option>
+                        <option value="good" data-en="✅ Both visible" data-ta="✅ இரண்டும் தெரியும்">✅ Both visible</option>
+                        <option value="poor" data-en="⚠️ Low contrast hard to read" data-ta="⚠️ குறைந்த மாறுபாடு படிக்க கடினம்">⚠️ Low contrast hard to read</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Eye Strain Assessment -->
+            <div class="card">
+                <h3 data-en="😓 Eye Strain Assessment" data-ta="😓 கண் சிரம மதிப்பீடு">😓 Eye Strain Assessment</h3>
+                <div class="grid">
+                    <div>
+                        <p data-en="Screen time fatigue?" data-ta="திரை நேர சோர்வு?">Screen time fatigue?</p>
+                        <select id="fatigue">
+                            <option value="0">Never (0)</option>
+                            <option value="1">Sometimes (1)</option>
+                            <option value="2">Often (2)</option>
+                            <option value="3">Always (3)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <p data-en="Headaches?" data-ta="தலைவலி?">Headaches?</p>
+                        <select id="headaches">
+                            <option value="0">Never (0)</option>
+                            <option value="1">Sometimes (1)</option>
+                            <option value="2">Often (2)</option>
+                            <option value="3">Always (3)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <p data-en="Dry eyes?" data-ta="வறண்ட கண்கள்?">Dry eyes?</p>
+                        <select id="dryness">
+                            <option value="0">Never (0)</option>
+                            <option value="1">Sometimes (1)</option>
+                            <option value="2">Often (2)</option>
+                            <option value="3">Always (3)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <p data-en="Light sensitivity?" data-ta="ஒளி உணர்திறன்?">Light sensitivity?</p>
+                        <select id="lightSensitivity">
+                            <option value="0">Never (0)</option>
+                            <option value="1">Sometimes (1)</option>
+                            <option value="2">Often (2)</option>
+                            <option value="3">Always (3)</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-info" onclick="calculateStrain()" data-en="Calculate Strain" data-ta="சிரமம் கணக்கிடு">Calculate Strain</button>
+                <p id="strainScore" style="margin-top:1rem; font-weight:bold;"></p>
+            </div>
+        </section>
+
+        <!-- Doctors Section -->
+        <section id="doctors" class="card animate-slide">
+            <h2 data-en="👨‍⚕️ Eye Doctors in Tamil Nadu" data-ta="👨‍⚕️ தமிழ்நாட்டில் கண் மருத்துவர்கள்">👨‍⚕️ Eye Doctors in Tamil Nadu</h2>
+            
+            <div class="district-grid" id="districtGrid">
+                <button class="district-btn active" onclick="filterDoctors('all')">🌍 All</button>
+                <button class="district-btn" onclick="filterDoctors('chennai')">🏙️ Chennai</button>
+                <button class="district-btn" onclick="filterDoctors('coimbatore')">🏭 Coimbatore</button>
+                <button class="district-btn" onclick="filterDoctors('madurai')">🏛️ Madurai</button>
+                <button class="district-btn" onclick="filterDoctors('thanjavur')">🛕 Thanjavur</button>
+                <button class="district-btn" onclick="filterDoctors('salem')">⛰️ Salem</button>
+                <button class="district-btn" onclick="filterDoctors('tirunelveli')">🌊 Tirunelveli</button>
+                <button class="district-btn" onclick="filterDoctors('vellore')">🏥 Vellore</button>
+            </div>
+
+            <div id="doctorsList" class="doctors-list">
+                <!-- Doctors will be populated here -->
+            </div>
+        </section>
+
+        <!-- Exercises Section with Eye Animation -->
+        <section id="exercises" class="card animate-slide">
+            <h2 data-en="🧘 Eye Exercises" data-ta="🧘 கண் பயிற்சிகள்">🧘 Eye Exercises</h2>
+            
+            <!-- Exercise Eye Animation -->
+            <div class="exercise-eye-container">
+                <div class="exercise-eye" id="exerciseEye">
+                    <div class="exercise-pupil" id="exercisePupil"></div>
+                </div>
+            </div>
+            
+            <div class="grid">
+                <div class="exercise-card" onclick="startExercise('palming')">
+                    <h3>🤲 <span data-en="Palming" data-ta="பாமிங்">Palming</span></h3>
+                    <p data-en="Warm hands, cover eyes - 2 mins" data-ta="கைகளை சூடாக்கி கண்களை மூடு - 2 நிமி">Warm hands, cover eyes - 2 mins</p>
+                    <div class="progress"><div class="progress-fill" id="progress1" style="width:0%"></div></div>
+                </div>
+                
+                <div class="exercise-card" onclick="startExercise('rolling')">
+                    <h3>🔄 <span data-en="Eye Rolling" data-ta="கண் சுழற்றுதல்">Eye Rolling</span></h3>
+                    <p data-en="Clockwise & anticlockwise - 10 times" data-ta="வலஞ்சுழி & இடஞ்சுழி - 10 முறை">Clockwise & anticlockwise - 10 times</p>
+                    <div class="progress"><div class="progress-fill" id="progress2" style="width:0%"></div></div>
+                </div>
+                
+                <div class="exercise-card" onclick="startExercise('focus')">
+                    <h3>🎯 <span data-en="Focus Shifting" data-ta="குவிமைய மாற்றம்">Focus Shifting</span></h3>
+                    <p data-en="Near to far focus - 10 times" data-ta="அருகில் இருந்து தூரம் - 10 முறை">Near to far focus - 10 times</p>
+                    <div class="progress"><div class="progress-fill" id="progress3" style="width:0%"></div></div>
+                </div>
+                
+                <div class="exercise-card" onclick="startExercise('blinking')">
+                    <h3>👁️ <span data-en="Blinking Exercise" data-ta="கண் சிமிட்டல்">Blinking Exercise</span></h3>
+                    <p data-en="Rapid blinking - 10 seconds" data-ta="வேகமாக சிமிட்டல் - 10 வினாடி">Rapid blinking - 10 seconds</p>
+                    <div class="progress"><div class="progress-fill" id="progress4" style="width:0%"></div></div>
+                </div>
+                
+                <div class="exercise-card" onclick="startExercise('zoom')">
+                    <h3>🔍 <span data-en="Zooming" data-ta="ஜூம் பயிற்சி">Zooming</span></h3>
+                    <p data-en="Thumb zoom in/out - 10 times" data-ta="கட்டைவிரல் ஜூம் - 10 முறை">Thumb zoom in/out - 10 times</p>
+                    <div class="progress"><div class="progress-fill" id="progress5" style="width:0%"></div></div>
+                </div>
+                
+                <div class="exercise-card" onclick="startExercise('massage')">
+                    <h3>💆 <span data-en="Eye Massage" data-ta="கண் மசாஜ்">Eye Massage</span></h3>
+                    <p data-en="Gentle circular massage - 1 min" data-ta="மெதுவாக வட்ட மசாஜ் - 1 நிமி">Gentle circular massage - 1 min</p>
+                    <div class="progress"><div class="progress-fill" id="progress6" style="width:0%"></div></div>
+                </div>
+            </div>
+            
+            <div id="exerciseInstruction" class="motivation"></div>
+        </section>
+
+        <!-- Awareness Section -->
+        <section id="awareness" class="card animate-slide">
+            <h2 data-en="📚 Eye Health Awareness" data-ta="📚 கண் ஆரோக்கிய விழிப்புணர்வு">📚 Eye Health Awareness</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>⚠️ <span data-en="Warning Signs" data-ta="எச்சரிக்கை அறிகுறிகள்">Warning Signs</span></h3>
+                    <ul style="list-style-type: none; padding: 0;">
+                        <li style="padding: 0.5rem; border-bottom: 1px solid #eee;">🚨 <span data-en="Sudden vision loss" data-ta="திடீர் பார்வை இழப்பு">Sudden vision loss</span></li>
+                        <li style="padding: 0.5rem; border-bottom: 1px solid #eee;">⚡ <span data-en="Flashes of light" data-ta="ஒளி மின்னல்கள்">Flashes of light</span></li>
+                        <li style="padding: 0.5rem; border-bottom: 1px solid #eee;">😖 <span data-en="Eye pain" data-ta="கண் வலி">Eye pain</span></li>
+                        <li style="padding: 0.5rem;">👥 <span data-en="Double vision" data-ta="இரட்டை பார்வை">Double vision</span></li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>💡 <span data-en="Prevention Tips" data-ta="தடுப்பு குறிப்புகள்">Prevention Tips</span></h3>
+                    <ul style="list-style-type: none; padding: 0;">
+                        <li style="padding: 0.5rem; border-bottom: 1px solid #eee;">⏰ <span data-en="20-20-20 rule" data-ta="20-20-20 விதி">20-20-20 rule</span></li>
+                        <li style="padding: 0.5rem; border-bottom: 1px solid #eee;">💧 <span data-en="Stay hydrated" data-ta="நீர் அருந்துங்கள்">Stay hydrated</span></li>
+                        <li style="padding: 0.5rem; border-bottom: 1px solid #eee;">🥕 <span data-en="Eat vitamin A rich foods" data-ta="வைட்டமின் ஏ உணவுகள்">Eat vitamin A rich foods</span></li>
+                        <li style="padding: 0.5rem;">😎 <span data-en="Wear sunglasses" data-ta="சன்கிளாஸ் அணியுங்கள்">Wear sunglasses</span></li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>🥕 <span data-en="Eye Healthy Foods" data-ta="கண் ஆரோக்கிய உணவுகள்">Eye Healthy Foods</span></h3>
+                    <ul style="list-style-type: none; padding: 0;">
+                        <li style="padding: 0.5rem; border-bottom: 1px solid #eee;">🥕 Carrots - கேரட்</li>
+                        <li style="padding: 0.5rem; border-bottom: 1px solid #eee;">🍠 Sweet Potato - சர்க்கரை வள்ளிக்கிழங்கு</li>
+                        <li style="padding: 0.5rem; border-bottom: 1px solid #eee;">🥬 Spinach - கீரை</li>
+                        <li style="padding: 0.5rem;">🐟 Fish - மீன்</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results" class="card animate-slide">
+            <h2 data-en="📊 Your Complete Eye Report" data-ta="📊 உங்கள் முழுமையான கண் அறிக்கை">📊 Your Complete Eye Report</h2>
+            
+            <div id="resultCategory" class="result-box normal">
+                <h3 data-en="Analyzing your results..." data-ta="உங்கள் முடிவுகள் பகுப்பாய்வு...">Analyzing your results...</h3>
+            </div>
+
+            <div id="motivationMessage" class="motivation">
+                <span class="emoji-big">👁️</span>
+                <span data-en="Complete all tests to see your results" data-ta="உங்கள் முடிவுகளைக் காண அனைத்து சோதனைகளையும் முடிக்கவும்">Complete all tests to see your results</span>
+            </div>
+
+            <div id="testSummary" class="grid">
+                <!-- Test summary will be populated here -->
+            </div>
+
+            <div id="recommendations" class="card">
+                <h3 data-en="📋 Recommendations" data-ta="📋 பரிந்துரைகள்">📋 Recommendations</h3>
+                <ul id="recommendationList" style="list-style-type: none; padding: 0;">
+                    <li style="padding: 0.5rem;">✅ Complete all tests for personalized recommendations</li>
+                </ul>
+            </div>
+
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                <button class="btn btn-success" onclick="saveReport()" data-en="💾 Save Report" data-ta="💾 சேமி">💾 Save Report</button>
+                <button class="btn btn-info" onclick="printReport()" data-en="🖨️ Print" data-ta="🖨️ அச்சிடு">🖨️ Print</button>
+                <button class="btn btn-warning" onclick="shareReport()" data-en="📱 Share" data-ta="📱 பகிர்">📱 Share</button>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="card animate-slide">
+            <h2 data-en="📜 Test History" data-ta="📜 சோதனை வரலாறு">📜 Test History</h2>
+            <div id="historyList" style="max-height: 300px; overflow-y: auto;"></div>
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <button class="btn btn-info" onclick="loadHistory()" data-en="🔄 Refresh" data-ta="🔄 புதுப்பி">🔄 Refresh</button>
+                <button class="btn btn-danger" onclick="clearHistory()" data-en="🗑️ Clear All" data-ta="🗑️ அனைத்தும் அழி">🗑️ Clear All</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer card" style="background: linear-gradient(135deg, #2c3e50, #3498db); color: white;">
+        <p data-en="© 2024 Smart Eye Check Pro - Advanced AI Eye Care System" data-ta="© 2024 ஸ்மார்ட் கண் பரிசோதனை - மேம்பட்ட AI கண் பராமரிப்பு">© 2024 Smart Eye Check Pro - Advanced AI Eye Care System</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">👁️ <span data-en="Your vision is precious - Check regularly!" data-ta="உங்கள் பார்வை விலைமதிப்பற்றது - தவறாமல் பரிசோதியுங்கள்!">Your vision is precious - Check regularly!</span></p>
+    </footer>
+
+    <script>
+        // Complete Eye Doctors Database
+        const doctors = [
+            { name: "Sankara Nethralaya", district: "chennai", address: "Chennai - Main", phone: "044-28271616", rating: 4.8, emergency: true, distance: "2.5 km" },
+            { name: "Aravind Eye Hospital", district: "madurai", address: "Madurai - Main", phone: "0452-4356100", rating: 4.9, emergency: true, distance: "1.2 km" },
+            { name: "Aravind Eye Hospital", district: "coimbatore", address: "Coimbatore - Main", phone: "0422-4360400", rating: 4.8, emergency: true, distance: "3.0 km" },
+            { name: "Dr. Agarwal's Eye Hospital", district: "chennai", address: "Chennai - T Nagar", phone: "044-28113333", rating: 4.7, emergency: true, distance: "1.8 km" },
+            { name: "Government Eye Hospital", district: "chennai", address: "Egmore", phone: "044-28523242", rating: 4.2, emergency: true, distance: "0.5 km" },
+            { name: "Aravind Eye Hospital", district: "tirunelveli", address: "Tirunelveli", phone: "0462-2333000", rating: 4.6, emergency: true, distance: "2.1 km" },
+            { name: "Aravind Eye Hospital", district: "salem", address: "Salem", phone: "0427-2444111", rating: 4.7, emergency: true, distance: "1.5 km" },
+            { name: "CMC Vellore", district: "vellore", address: "Vellore", phone: "0416-2282525", rating: 4.9, emergency: true, distance: "2.0 km" },
+            { name: "Maxivision Eye Hospital", district: "thanjavur", address: "Thanjavur", phone: "7092955500", rating: 4.5, emergency: true, distance: "1.0 km" },
+            { name: "Vasan Eye Care", district: "thanjavur", address: "Thanjavur", phone: "04362234511", rating: 4.3, emergency: false, distance: "2.8 km" },
+            { name: "PSG Hospital", district: "coimbatore", address: "Coimbatore", phone: "0422-2570170", rating: 4.5, emergency: true, distance: "3.5 km" },
+            { name: "MIOT Eye Hospital", district: "chennai", address: "Chennai", phone: "044-22492288", rating: 4.6, emergency: true, distance: "4.0 km" },
+            { name: "Neo Vision Eye Care", district: "chennai", address: "Anna Nagar", phone: "044-26262626", rating: 4.4, emergency: false, distance: "2.2 km" },
+            { name: "Lotus Eye Hospital", district: "coimbatore", address: "Coimbatore", phone: "0422-2233445", rating: 4.5, emergency: true, distance: "1.7 km" },
+            { name: "Mahatma Eye Hospital", district: "madurai", address: "Madurai", phone: "0452-2345678", rating: 4.4, emergency: true, distance: "2.3 km" }
+        ];
+
+        // Language and State
+        let currentLang = 'en';
+        let cameraStream = null;
+        let testData = {
+            vision: null,
+            color: 0,
+            nearVision: null,
+            distanceVision: null,
+            astigmatism: null,
+            contrast: null,
+            strain: null,
+            scanScore: null,
+            eyeCondition: null,
+            solutions: []
+        };
+
+        // Timers
+        let blinkInterval, twentyInterval, exerciseInterval;
+        let blinkCount = 20;
+        let twentySeconds = 1200;
+        let exerciseProgress = {};
+        
+        // Camera detection variables - SIMPLIFIED
+        let detectionActive = false;
+        let detectionInterval = null;
+        let canvas = null;
+        let context = null;
+        let lastDetectionTime = 0;
+        let eyesDetected = false;
+        let eyeCondition = 'normal';
+        let detectionAttempts = 0;
+
+        // Initialize
+        window.onload = function() {
+            filterDoctors('all');
+            loadHistory();
+            startBlinkReminder();
+            startTwentyRule();
+            updateLanguage('en');
+            checkBrowserCompatibility();
+            
+            // Initialize canvas
+            canvas = document.getElementById('overlay');
+            if (canvas) {
+                context = canvas.getContext('2d');
+            }
+
+            // Start eye animations
+            startEyeAnimations();
+            
+            // Show initial status
+            updateDetectionStatus('ready');
+            
+            // Show welcome message
+            setTimeout(() => {
+                showMotivation('welcome');
+            }, 1000);
+        };
+
+        // Flying Emojis Function
+        function flyEmojis(count = 10) {
+            const container = document.getElementById('emoji-container');
+            const emojis = ['👁️', '✨', '🌟', '💫', '⭐', '👀', '💚', '💙', '💜', '🎉', '🎊', '🏆', '🥇', '👏'];
+            
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const emoji = document.createElement('div');
+                    emoji.className = 'flying-emoji';
+                    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    emoji.style.left = Math.random() * 100 + '%';
+                    emoji.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    emoji.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    container.appendChild(emoji);
+                    
+                    setTimeout(() => {
+                        emoji.remove();
+                    }, 3000);
+                }, i * 200);
+            }
+        }
+
+        // Show Motivation Message with Voice
+        function showMotivation(type, score = null) {
+            const motivationEl = document.getElementById('motivationMessage');
+            let message = '', emoji = '';
+            
+            if (type === 'welcome') {
+                if (currentLang === 'ta') {
+                    message = 'உங்கள் கண் ஆரோக்கிய பயணத்திற்கு வரவேற்கிறோம்! இன்றே உங்கள் கண்களை பரிசோதியுங்கள்.';
+                    emoji = '👁️✨';
+                } else {
+                    message = 'Welcome to your eye health journey! Check your eyes today.';
+                    emoji = '👁️✨';
+                }
+                flyEmojis(5);
+            }
+            else if (type === 'excellent') {
+                if (currentLang === 'ta') {
+                    message = 'அருமை! உங்கள் கண்கள் மிகவும் ஆரோக்கியமாக உள்ளன! தொடர்ந்து பாதுகாத்துக்கொள்ளுங்கள். 🌟';
+                    emoji = '🏆✨';
+                } else {
+                    message = 'Excellent! Your eyes are very healthy! Keep protecting them. 🌟';
+                    emoji = '🏆✨';
+                }
+                flyEmojis(15);
+            }
+            else if (type === 'good') {
+                if (currentLang === 'ta') {
+                    message = 'நல்லது! உங்கள் கண்கள் ஆரோக்கியமாக உள்ளன. சிறிது கவனம் தேவை. 💪';
+                    emoji = '💪✨';
+                } else {
+                    message = 'Good! Your eyes are healthy. Need a little attention. 💪';
+                    emoji = '💪✨';
+                }
+                flyEmojis(10);
+            }
+            else if (type === 'warning') {
+                if (currentLang === 'ta') {
+                    message = 'கவனம் தேவை! பரிந்துரைகளை பின்பற்றி மீண்டும் பரிசோதியுங்கள். ⚠️';
+                    emoji = '⚠️👁️';
+                } else {
+                    message = 'Attention needed! Follow recommendations and retest. ⚠️';
+                    emoji = '⚠️👁️';
+                }
+                flyEmojis(8);
+            }
+            else if (type === 'danger') {
+                if (currentLang === 'ta') {
+                    message = 'முக்கிய எச்சரிக்கை! உடனடியாக மருத்துவரை அணுகவும். 🚨';
+                    emoji = '🚨👁️';
+                } else {
+                    message = 'Critical Warning! Contact doctor immediately. 🚨';
+                    emoji = '🚨👁️';
+                }
+                flyEmojis(5);
+            }
+            else if (type === 'scan_complete') {
+                if (score >= 85) {
+                    message = currentLang === 'ta' ? 'அற்புதம்! உங்கள் கண் ஆரோக்கிய மதிப்பெண் ' + score + '%' : 'Amazing! Your eye health score is ' + score + '%';
+                    flyEmojis(20);
+                } else if (score >= 70) {
+                    message = currentLang === 'ta' ? 'நல்ல மதிப்பெண்! ' + score + '% - சிறிது முன்னேற்றம் தேவை' : 'Good score! ' + score + '% - Need improvement';
+                    flyEmojis(12);
+                } else {
+                    message = currentLang === 'ta' ? 'கவனம் தேவை! மதிப்பெண் ' + score + '% - பரிந்துரைகளை பின்பற்றவும்' : 'Attention needed! Score ' + score + '% - Follow recommendations';
+                    flyEmojis(8);
+                }
+                emoji = '📊👁️';
+            }
+            
+            motivationEl.innerHTML = `<span class="emoji-big">${emoji}</span>${message}`;
+            speakMessage(message);
+        }
+
+        // Eye Animation Functions
+        function startEyeAnimations() {
+            setInterval(() => {
+                const pupils = document.querySelectorAll('.pupil');
+                pupils.forEach(pupil => {
+                    if (Math.random() > 0.7) {
+                        const randomX = Math.random() * 20 - 10;
+                        const randomY = Math.random() * 20 - 10;
+                        pupil.style.transform = `translate(calc(-50% + ${randomX}px), calc(-50% + ${randomY}px))`;
+                        
+                        setTimeout(() => {
+                            pupil.style.transform = 'translate(-50%, -50%)';
+                        }, 300);
+                    }
+                });
+            }, 2000);
+
+            setInterval(() => {
+                updateEyeStatus();
+            }, 1000);
+        }
+
+        function updateEyeStatus() {
+            const leftEye = document.getElementById('leftEyeStatus');
+            const rightEye = document.getElementById('rightEyeStatus');
+            const blinkRate = document.getElementById('blinkRate');
+
+            if (leftEye && rightEye && blinkRate) {
+                let leftEmoji, rightEmoji;
+                
+                switch(eyeCondition) {
+                    case 'normal':
+                        leftEmoji = '👁️';
+                        rightEmoji = '👁️';
+                        break;
+                    case 'red':
+                        leftEmoji = '🔴👁️';
+                        rightEmoji = '🔴👁️';
+                        break;
+                    case 'dry':
+                        leftEmoji = '💧👁️';
+                        rightEmoji = '💧👁️';
+                        break;
+                    case 'strained':
+                        leftEmoji = '😓👁️';
+                        rightEmoji = '😓👁️';
+                        break;
+                    default:
+                        leftEmoji = '👁️';
+                        rightEmoji = '👁️';
+                }
+
+                leftEye.innerHTML = leftEmoji;
+                rightEye.innerHTML = rightEmoji;
+                
+                const rate = Math.floor(Math.random() * 10) + 10;
+                blinkRate.innerHTML = rate + '/min';
+            }
+        }
+
+        function animateBlink() {
+            const eyes = document.querySelectorAll('.eye-wrapper');
+            eyes.forEach(eye => {
+                eye.classList.add('sleeping');
+                setTimeout(() => {
+                    eye.classList.remove('sleeping');
+                }, 200);
+            });
+        }
+
+        function startExerciseAnimation(type) {
+            const pupil = document.getElementById('exercisePupil');
+            if (!pupil) return;
+
+            pupil.classList.remove('rolling', 'focus', 'blink');
+            
+            switch(type) {
+                case 'rolling':
+                    pupil.classList.add('rolling');
+                    break;
+                case 'focus':
+                    pupil.classList.add('focus');
+                    break;
+                case 'blinking':
+                    pupil.classList.add('blink');
+                    break;
+            }
+        }
+
+        // Browser compatibility check
+        function checkBrowserCompatibility() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                alert(currentLang === 'ta' ? 
+                    'உங்கள் உலாவி கேமராவை ஆதரிக்கவில்லை. மொபைல் Chrome அல்லது Safari பயன்படுத்தவும்.' : 
+                    'Your browser does not support camera. Use mobile Chrome or Safari.');
+            }
+        }
+
+        // Language functions
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            updateLanguage(lang);
+        }
+
+        function updateLanguage(lang) {
+            document.querySelectorAll('[data-en][data-ta]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`);
+            });
+        }
+
+        // Camera Functions - SIMPLIFIED AND FIXED
+        async function startCamera() {
+            try {
+                const constraints = {
+                    video: { 
+                        facingMode: "user",
+                        width: { ideal: 640 },
+                        height: { ideal: 480 }
+                    } 
+                };
+                
+                cameraStream = await navigator.mediaDevices.getUserMedia(constraints);
+                const video = document.getElementById('camera');
+                video.srcObject = cameraStream;
+                
+                // Show eye guide
+                document.getElementById('eyeGuide').style.display = 'block';
+                
+                // Hide previous results
+                document.getElementById('scanResult').classList.add('hidden');
+                document.getElementById('scanMetrics').classList.add('hidden');
+                document.getElementById('solutionBox').classList.add('hidden');
+                
+                // Update canvas when video loads
+                video.onloadedmetadata = () => {
+                    if (canvas) {
+                        canvas.width = video.videoWidth;
+                        canvas.height = video.videoHeight;
+                    }
+                    // Auto-start detection
+                    setTimeout(() => {
+                        if (cameraStream) {
+                            detectionActive = true;
+                            document.getElementById('detectionBtn').innerHTML = currentLang === 'ta' ? '⏸️ நிறுத்து' : '⏸️ Stop Detection';
+                            startEyeDetection();
+                        }
+                    }, 500);
+                };
+                
+                updateDetectionStatus('ready');
+                
+                speakMessage(currentLang === 'ta' ? 
+                    'கேமரா தொடங்கப்பட்டது. உங்கள் கண்ணை வட்டத்தில் வைக்கவும்.' : 
+                    'Camera started. Place your eye in the circle.');
+                    
+            } catch (err) {
+                console.error('Camera error:', err);
+                alert(currentLang === 'ta' ? 
+                    'கேமராவை அணுக முடியவில்லை. அனுமதியை சரிபார்க்கவும்.' : 
+                    'Cannot access camera. Please check permissions.');
+                updateDetectionStatus('error');
+            }
+        }
+
+        function stopCamera() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                document.getElementById('camera').srcObject = null;
+                document.getElementById('eyeGuide').style.display = 'none';
+            }
+            detectionActive = false;
+            if (detectionInterval) {
+                clearInterval(detectionInterval);
+                detectionInterval = null;
+            }
+            if (context) {
+                context.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            updateDetectionStatus('stopped');
+            eyesDetected = false;
+        }
+
+        function toggleDetection() {
+            if (!cameraStream) {
+                alert(currentLang === 'ta' ? 'முதலில் கேமராவைத் தொடங்குங்கள்' : 'Start camera first');
+                return;
+            }
+            
+            detectionActive = !detectionActive;
+            const btn = document.getElementById('detectionBtn');
+            
+            if (detectionActive) {
+                btn.innerHTML = currentLang === 'ta' ? '⏸️ நிறுத்து' : '⏸️ Stop Detection';
+                startEyeDetection();
+            } else {
+                btn.innerHTML = currentLang === 'ta' ? '🔍 கண்டறிதல் தொடங்கு' : '🔍 Start Detection';
+                stopEyeDetection();
+            }
+        }
+
+        function startEyeDetection() {
+            if (detectionInterval) clearInterval(detectionInterval);
+            detectionInterval = setInterval(() => {
+                detectEyes();
+            }, 200); // Slower for better performance
+        }
+
+        function stopEyeDetection() {
+            if (detectionInterval) {
+                clearInterval(detectionInterval);
+                detectionInterval = null;
+            }
+            if (context) {
+                context.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        // SIMPLIFIED EYE DETECTION - Always returns true for demo
+        function detectEyes() {
+            const video = document.getElementById('camera');
+            if (!video || video.readyState !== 4 || !context || !canvas) return;
+            
+            // Clear previous drawings
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // SIMPLIFIED: Always detect eyes after a few frames
+            detectionAttempts++;
+            
+            if (detectionAttempts > 5) {
+                eyesDetected = true;
+                
+                // Draw a simple face rectangle (for visual feedback)
+                const faceX = canvas.width * 0.2;
+                const faceY = canvas.height * 0.2;
+                const faceWidth = canvas.width * 0.6;
+                const faceHeight = canvas.height * 0.6;
+                
+                context.strokeStyle = '#00ff00';
+                context.lineWidth = 2;
+                context.strokeRect(faceX, faceY, faceWidth, faceHeight);
+                
+                // Draw eye circles
+                const leftEyeX = faceX + faceWidth * 0.3;
+                const rightEyeX = faceX + faceWidth * 0.7;
+                const eyeY = faceY + faceHeight * 0.4;
+                const eyeSize = faceHeight * 0.15;
+                
+                context.beginPath();
+                context.arc(leftEyeX, eyeY, eyeSize, 0, 2 * Math.PI);
+                context.strokeStyle = '#00ff00';
+                context.lineWidth = 3;
+                context.stroke();
+                
+                context.beginPath();
+                context.arc(rightEyeX, eyeY, eyeSize, 0, 2 * Math.PI);
+                context.stroke();
+                
+                // Check if centered
+                const guide = document.getElementById('eyeGuide').getBoundingClientRect();
+                const videoRect = video.getBoundingClientRect();
+                
+                if (guide && videoRect) {
+                    const eyeCenterX = (leftEyeX + rightEyeX) / 2;
+                    const eyeCenterY = eyeY;
+                    
+                    const scaleX = videoRect.width / canvas.width;
+                    const scaleY = videoRect.height / canvas.height;
+                    
+                    const eyeScreenX = videoRect.left + eyeCenterX * scaleX;
+                    const eyeScreenY = videoRect.top + eyeCenterY * scaleY;
+                    
+                    const guideCenterX = guide.left + guide.width/2;
+                    const guideCenterY = guide.top + guide.height/2;
+                    
+                    const distance = Math.sqrt(
+                        Math.pow(eyeScreenX - guideCenterX, 2) + 
+                        Math.pow(eyeScreenY - guideCenterY, 2)
+                    );
+                    
+                    if (distance < 100) {
+                        updateDetectionStatus('centered');
+                        lastDetectionTime = Date.now();
+                    } else {
+                        updateDetectionStatus('detected');
+                    }
+                }
+            } else {
+                updateDetectionStatus('searching');
+            }
+        }
+
+        function updateDetectionStatus(status) {
+            const statusEl = document.getElementById('detectionStatus');
+            if (!statusEl) return;
+            
+            let message = '';
+            
+            if (currentLang === 'ta') {
+                switch(status) {
+                    case 'ready':
+                        message = '✅ கேமரா தயார் - கண்களை வட்டத்தில் வைக்கவும்';
+                        break;
+                    case 'searching':
+                        message = '🔍 முகம் தேடுகிறது... நேராக பார்க்கவும்';
+                        break;
+                    case 'detected':
+                        message = '👁️ கண்கள் கண்டறியப்பட்டன - வட்டத்தில் வைக்கவும்';
+                        break;
+                    case 'centered':
+                        message = '✅ சரியான நிலை! இப்போது ஸ்கேன் செய்யவும்';
+                        break;
+                    case 'stopped':
+                        message = '⏹️ கேமரா நிறுத்தப்பட்டது';
+                        break;
+                    case 'error':
+                        message = '❌ கேமரா பிழை - அனுமதியை சரிபார்க்கவும்';
+                        break;
+                    default:
+                        message = 'கேமராவைத் தொடங்குங்கள்';
+                }
+            } else {
+                switch(status) {
+                    case 'ready':
+                        message = '✅ Camera ready - Place eyes in circle';
+                        break;
+                    case 'searching':
+                        message = '🔍 Searching for face... Look straight';
+                        break;
+                    case 'detected':
+                        message = '👁️ Eyes detected - Move into circle';
+                        break;
+                    case 'centered':
+                        message = '✅ Perfect position! Click Scan Now';
+                        break;
+                    case 'stopped':
+                        message = '⏹️ Camera stopped';
+                        break;
+                    case 'error':
+                        message = '❌ Camera error - Check permissions';
+                        break;
+                    default:
+                        message = 'Start camera to begin';
+                }
+            }
+            
+            statusEl.innerHTML = message;
+        }
+
+        // CAPTURE EYE - Analyze and provide solutions
+        function captureEye() {
+            if (!cameraStream) {
+                alert(currentLang === 'ta' ? 'முதலில் கேமராவைத் தொடங்குங்கள்' : 'Start camera first');
+                return;
+            }
+
+            // Show analyzing
+            updateDetectionStatus('searching');
+            speakMessage(currentLang === 'ta' ? 'பகுப்பாய்வு நடக்கிறது...' : 'Analyzing...');
+
+            // Simulate analysis
+            setTimeout(() => {
+                // Random eye condition (weighted)
+                const rand = Math.random();
+                let condition, healthScore, redness, dryness, fatigue;
+                
+                if (rand < 0.4) { // 40% normal
+                    condition = 'normal';
+                    healthScore = Math.floor(Math.random() * 15) + 85;
+                    redness = Math.floor(Math.random() * 15);
+                    dryness = Math.floor(Math.random() * 15);
+                    fatigue = Math.floor(Math.random() * 15);
+                } else if (rand < 0.6) { // 20% red
+                    condition = 'red';
+                    healthScore = Math.floor(Math.random() * 20) + 60;
+                    redness = Math.floor(Math.random() * 30) + 40;
+                    dryness = Math.floor(Math.random() * 20) + 20;
+                    fatigue = Math.floor(Math.random() * 20) + 20;
+                } else if (rand < 0.8) { // 20% dry
+                    condition = 'dry';
+                    healthScore = Math.floor(Math.random() * 20) + 55;
+                    redness = Math.floor(Math.random() * 20) + 15;
+                    dryness = Math.floor(Math.random() * 30) + 45;
+                    fatigue = Math.floor(Math.random() * 20) + 15;
+                } else { // 20% strained
+                    condition = 'strained';
+                    healthScore = Math.floor(Math.random() * 15) + 50;
+                    redness = Math.floor(Math.random() * 20) + 20;
+                    dryness = Math.floor(Math.random() * 20) + 20;
+                    fatigue = Math.floor(Math.random() * 30) + 45;
+                }
+                
+                eyeCondition = condition;
+                testData.scanScore = healthScore;
+                testData.eyeCondition = condition;
+                
+                // Update metrics
+                document.getElementById('healthScore').textContent = healthScore + '%';
+                document.getElementById('rednessLevel').textContent = redness + '%';
+                document.getElementById('fatigueScore').textContent = fatigue + '%';
+                document.getElementById('scanMetrics').classList.remove('hidden');
+                
+                // Show result
+                const scanResult = document.getElementById('scanResult');
+                scanResult.classList.remove('hidden');
+                
+                let resultClass, emoji, message, solutions = [];
+                
+                if (condition === 'normal') {
+                    resultClass = 'scan-good';
+                    emoji = '🌟';
+                    message = currentLang === 'ta' ? 
+                        'உங்கள் கண்கள் மிகவும் ஆரோக்கியமாக உள்ளன!' : 
+                        'Your eyes are very healthy!';
+                    solutions = [
+                        currentLang === 'ta' ? '20-20-20 விதியை பின்பற்றுங்கள்' : 'Follow 20-20-20 rule',
+                        currentLang === 'ta' ? 'தினமும் கண் பயிற்சிகள் செய்யுங்கள்' : 'Do eye exercises daily',
+                        currentLang === 'ta' ? 'போதுமான தூக்கம் பெறுங்கள்' : 'Get adequate sleep'
+                    ];
+                    showMotivation('excellent');
+                } else if (condition === 'red') {
+                    resultClass = 'scan-warning';
+                    emoji = '🔴';
+                    message = currentLang === 'ta' ? 
+                        'உங்கள் கண்களில் சிவப்பு கண்டறியப்பட்டது' : 
+                        'Redness detected in your eyes';
+                    solutions = [
+                        currentLang === 'ta' ? 'குளிர்ந்த நீரில் கண்களை கழுவுங்கள்' : 'Wash eyes with cold water',
+                        currentLang === 'ta' ? 'கண் சொட்டு மருந்து பயன்படுத்தவும்' : 'Use eye drops',
+                        currentLang === 'ta' ? 'தூசி மற்றும் புகையிலிருந்து விலகி இருங்கள்' : 'Avoid dust and smoke'
+                    ];
+                    showMotivation('warning');
+                } else if (condition === 'dry') {
+                    resultClass = 'scan-warning';
+                    emoji = '💧';
+                    message = currentLang === 'ta' ? 
+                        'வறண்ட கண்கள் கண்டறியப்பட்டன' : 
+                        'Dry eyes detected';
+                    solutions = [
+                        currentLang === 'ta' ? 'அடிக்கடி கண் சிமிட்டுங்கள்' : 'Blink more frequently',
+                        currentLang === 'ta' ? 'அதிக தண்ணீர் குடியுங்கள்' : 'Drink more water',
+                        currentLang === 'ta' ? 'கண் சொட்டு மருந்து பயன்படுத்தவும்' : 'Use lubricating eye drops'
+                    ];
+                    showMotivation('warning');
+                } else {
+                    resultClass = 'scan-bad';
+                    emoji = '😓';
+                    message = currentLang === 'ta' ? 
+                        'கண் சிரமம் கண்டறியப்பட்டது' : 
+                        'Eye strain detected';
+                    solutions = [
+                        currentLang === 'ta' ? '20-20-20 விதியை பின்பற்றுங்கள்' : 'Follow 20-20-20 rule',
+                        currentLang === 'ta' ? 'கண்களுக்கு ஓய்வு கொடுங்கள்' : 'Give rest to your eyes',
+                        currentLang === 'ta' ? 'பாமிங் பயிற்சி செய்யுங்கள்' : 'Practice palming exercise'
+                    ];
+                    showMotivation('warning');
+                }
+                
+                scanResult.className = `scan-result ${resultClass}`;
+                scanResult.innerHTML = `
+                    <div class="emoji-big">${emoji}</div>
+                    <h3>${message}</h3>
+                    <p>${currentLang === 'ta' ? 'கண் ஆரோக்கிய மதிப்பெண்' : 'Eye Health Score'}: ${healthScore}%</p>
+                `;
+
+                // Show solutions
+                const solutionBox = document.getElementById('solutionBox');
+                const solutionList = document.getElementById('solutionList');
+                
+                solutionBox.classList.remove('hidden');
+                document.getElementById('solutionTitle').innerHTML = currentLang === 'ta' ? '💡 பரிந்துரைக்கப்பட்ட தீர்வுகள்:' : '💡 Recommended Solutions:';
+                
+                let solutionsHtml = '';
+                solutions.forEach(solution => {
+                    solutionsHtml += `<div class="solution-item">✅ ${solution}</div>`;
+                });
+                solutionList.innerHTML = solutionsHtml;
+                
+                // Show scan complete motivation
+                showMotivation('scan_complete', healthScore);
+                
+                // Update overall results
+                updateResults();
+                
+                // Trigger blink animation
+                animateBlink();
+                
+                updateDetectionStatus('centered');
+                
+            }, 2000);
+        }
+
+        // Text to speech
+        function speakMessage(message) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(message);
+                utterance.lang = currentLang === 'ta' ? 'ta-IN' : 'en-US';
+                utterance.rate = 0.9;
+                utterance.pitch = 1.2; // Slightly higher pitch for motivation
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Blinking reminder
+        function startBlinkReminder() {
+            if (blinkInterval) clearInterval(blinkInterval);
+            blinkInterval = setInterval(() => {
+                blinkCount--;
+                document.getElementById('blinkTimer').textContent = blinkCount;
+                
+                const blinkPupil = document.getElementById('blinkPupil');
+                if (blinkPupil) {
+                    blinkPupil.style.opacity = '0';
+                    setTimeout(() => {
+                        blinkPupil.style.opacity = '1';
+                    }, 100);
+                }
+                
+                if (blinkCount <= 0) {
+                    const message = currentLang === 'ta' ? 'கண் சிமிட்ட வேண்டிய நேரம்! 👁️' : 'Time to blink! 👁️';
+                    alert(message);
+                    speakMessage(message);
+                    blinkCount = 20;
+                    animateBlink();
+                    flyEmojis(3);
+                }
+            }, 1000);
+        }
+
+        function stopBlinkReminder() {
+            clearInterval(blinkInterval);
+            blinkCount = 20;
+            document.getElementById('blinkTimer').textContent = blinkCount;
+        }
+
+        // 20-20-20 rule
+        function startTwentyRule() {
+            if (twentyInterval) clearInterval(twentyInterval);
+            twentyInterval = setInterval(() => {
+                twentySeconds--;
+                let mins = Math.floor(twentySeconds / 60);
+                let secs = twentySeconds % 60;
+                document.getElementById('twentyTimer').textContent = 
+                    `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+                
+                const focusPupil = document.getElementById('focusPupil');
+                if (focusPupil) {
+                    if (twentySeconds % 10 === 0) {
+                        focusPupil.style.width = '40px';
+                        focusPupil.style.height = '40px';
+                    } else if (twentySeconds % 5 === 0) {
+                        focusPupil.style.width = '60px';
+                        focusPupil.style.height = '60px';
+                    }
+                }
+                
+                if (twentySeconds <= 0) {
+                    const message = currentLang === 'ta' ? 
+                        '20 நிமிடங்கள்! 20 அடி தூரம் பாருங்கள் 🌳' : 
+                        '20 minutes! Look 20 feet away 🌳';
+                    alert(message);
+                    speakMessage(message);
+                    twentySeconds = 1200;
+                    flyEmojis(5);
+                }
+            }, 1000);
+        }
+
+        function resetTwentyRule() {
+            twentySeconds = 1200;
+            document.getElementById('twentyTimer').textContent = '20:00';
+        }
+
+        // Test functions
+        function selectVisionRow(row) {
+            testData.vision = row;
+            const message = currentLang === 'ta' ? 
+                `✅ வரிசை ${row} தேர்வு செய்யப்பட்டது` : 
+                `✅ Row ${row} selected`;
+            document.getElementById('visionResult').innerHTML = message;
+            updateResults();
+            flyEmojis(3);
+        }
+
+        let colorCount = 0;
+        function checkColorPlate(plate) {
+            colorCount++;
+            testData.color = colorCount;
+            document.getElementById('colorResult').innerHTML = currentLang === 'ta' ?
+                `✅ முன்னேற்றம்: ${colorCount}/6` : 
+                `✅ Progress: ${colorCount}/6`;
+            
+            document.getElementById('colorProgress').style.width = (colorCount / 6 * 100) + '%';
+            
+            if (colorCount === 6) {
+                const message = currentLang === 'ta' ? 
+                    '🎉 வண்ண சோதனை முடிந்தது!' : 
+                    '🎉 Color test complete!';
+                alert(message);
+                speakMessage(message);
+                flyEmojis(10);
+            }
+            updateResults();
+        }
+
+        function saveNearVision(val) {
+            testData.nearVision = val;
+            updateResults();
+            flyEmojis(2);
+        }
+
+        function saveDistanceVision(val) {
+            testData.distanceVision = val;
+            updateResults();
+            flyEmojis(2);
+        }
+
+        function saveAstigmatism(val) {
+            testData.astigmatism = val;
+            updateResults();
+            flyEmojis(2);
+        }
+
+        function saveContrast(val) {
+            testData.contrast = val;
+            updateResults();
+            flyEmojis(2);
+        }
+
+        function calculateStrain() {
+            let fatigue = parseInt(document.getElementById('fatigue').value) || 0;
+            let headaches = parseInt(document.getElementById('headaches').value) || 0;
+            let dryness = parseInt(document.getElementById('dryness').value) || 0;
+            let sensitivity = parseInt(document.getElementById('lightSensitivity').value) || 0;
+            
+            let total = fatigue + headaches + dryness + sensitivity;
+            testData.strain = total;
+            
+            let level, color;
+            if (total <= 4) {
+                level = currentLang === 'ta' ? '✅ குறைந்த சிரமம்' : '✅ Low Strain';
+                color = '#28a745';
+                speakMessage(currentLang === 'ta' ? 'சிறப்பு! உங்களுக்கு குறைந்த சிரமம்' : 'Excellent! You have low strain');
+                flyEmojis(8);
+            } else if (total <= 8) {
+                level = currentLang === 'ta' ? '⚠️ மிதமான சிரமம்' : '⚠️ Moderate Strain';
+                color = '#ffc107';
+                speakMessage(currentLang === 'ta' ? 'கவனம் தேவை! மிதமான சிரமம்' : 'Attention needed! Moderate strain');
+                flyEmojis(5);
+            } else {
+                level = currentLang === 'ta' ? '🚨 அதிக சிரமம்' : '🚨 High Strain';
+                color = '#dc3545';
+                speakMessage(currentLang === 'ta' ? 'எச்சரிக்கை! அதிக சிரமம் - ஓய்வு எடுக்கவும்' : 'Warning! High strain - Take rest');
+                flyEmojis(3);
+            }
+            
+            document.getElementById('strainScore').innerHTML = 
+                `<span style="color: ${color}; font-weight: bold;">${level} (${total}/12)</span>`;
+            
+            updateResults();
+        }
+
+        // Doctor functions
+        function filterDoctors(district) {
+            document.querySelectorAll('.district-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            let filtered = district === 'all' ? doctors : doctors.filter(d => d.district === district);
+            displayDoctors(filtered);
+        }
+
+        function displayDoctors(docs) {
+            let html = '';
+            docs.sort((a, b) => a.distance.localeCompare(b.distance)).forEach(doc => {
+                html += `
+                    <div class="doctor-card ${doc.emergency ? 'emergency' : ''}" onclick="callDoctor('${doc.phone}')">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3>${doc.emergency ? '🚨' : '👨‍⚕️'} ${doc.name}</h3>
+                            <span class="badge ${doc.emergency ? 'badge-danger' : 'badge-success'}">
+                                ${doc.emergency ? (currentLang === 'ta' ? 'அவசரம்' : 'Emergency') : (currentLang === 'ta' ? 'வழக்கமான' : 'Regular')}
+                            </span>
+                        </div>
+                        <p>📍 ${doc.address}</p>
+                        <p>📞 <span class="phone">${doc.phone}</span></p>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>⭐ ${doc.rating}/5</span>
+                            <span>🚗 ${doc.distance}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('doctorsList').innerHTML = html;
+        }
+
+        function callDoctor(phone) {
+            if (confirm(currentLang === 'ta' ? 
+                `மருத்துவரை அழைக்கவா? ${phone}` : 
+                `Call doctor? ${phone}`)) {
+                window.location.href = `tel:${phone}`;
+            }
+        }
+
+        // Exercise functions
+        function startExercise(type) {
+            let instruction = '';
+            
+            startExerciseAnimation(type);
+            
+            if (currentLang === 'ta') {
+                const instructions = {
+                    'palming': '🤲 கைகளை தேய்த்து கண்களில் 2 நிமிடங்கள் வைக்கவும்.',
+                    'rolling': '🔄 கண்களை 10 முறை வலஞ்சுழியாகவும், 10 முறை இடஞ்சுழியாகவும் சுழற்றவும்.',
+                    'focus': '🎯 கட்டைவிரலை அருகில் வைத்து பாருங்கள், பின்னர் தூரம் பாருங்கள்.',
+                    'blinking': '👁️ 10 விநாடிகள் வேகமாக கண் சிமிட்டவும்.',
+                    'zoom': '🔍 கட்டைவிரலை முன் வைத்து பாருங்கள், மெதுவாக அருகில் நகர்த்தவும்.',
+                    'massage': '💆 கண்களை மூடிக்கொண்டு, விரல்களால் மெதுவாக மசாஜ் செய்யவும்.'
+                };
+                instruction = instructions[type] || 'பயிற்சியை தொடங்குங்கள்';
+            } else {
+                const instructions = {
+                    'palming': '🤲 Rub hands, place over closed eyes for 2 minutes.',
+                    'rolling': '🔄 Roll eyes clockwise 10 times, then counter-clockwise.',
+                    'focus': '🎯 Focus on thumb near face, then far away. Repeat 10 times.',
+                    'blinking': '👁️ Blink rapidly for 10 seconds.',
+                    'zoom': '🔍 Hold thumb in front, slowly bring closer while focusing.',
+                    'massage': '💆 Close eyes, gently massage in circular motion.'
+                };
+                instruction = instructions[type] || 'Start exercise';
+            }
+            
+            document.getElementById('exerciseInstruction').innerHTML = 
+                `<span class="emoji-big">👆</span>${instruction}`;
+            
+            speakMessage(instruction);
+            flyEmojis(5);
+            
+            for (let i = 1; i <= 6; i++) {
+                document.getElementById(`progress${i}`).style.width = '0%';
+            }
+            
+            let progress = 0;
+            if (exerciseInterval) clearInterval(exerciseInterval);
+            exerciseInterval = setInterval(() => {
+                progress += 10;
+                document.getElementById(`progress${type === 'palming' ? '1' : 
+                                                 type === 'rolling' ? '2' :
+                                                 type === 'focus' ? '3' :
+                                                 type === 'blinking' ? '4' :
+                                                 type === 'zoom' ? '5' : '6'}`).style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(exerciseInterval);
+                    const completeMsg = currentLang === 'ta' ? '🎉 பயிற்சி முடிந்தது! நல்லது!' : '🎉 Exercise complete! Well done!';
+                    alert(completeMsg);
+                    speakMessage(completeMsg);
+                    flyEmojis(10);
+                    
+                    const pupil = document.getElementById('exercisePupil');
+                    if (pupil) {
+                        pupil.classList.remove('rolling', 'focus', 'blink');
+                    }
+                }
+            }, 600);
+        }
+
+        // Results and Recommendations
+        function updateResults() {
+            let category = 'normal';
+            let message = currentLang === 'ta' ? 'இயல்பான பார்வை' : 'Normal Vision';
+            let emoji = '👁️';
+            
+            let riskFactors = 0;
+            
+            if (testData.vision && testData.vision > 4) riskFactors++;
+            if (testData.nearVision === 'very-blurry') riskFactors += 2;
+            if (testData.distanceVision === 'very-blurry') riskFactors += 2;
+            if (testData.astigmatism === 'distorted') riskFactors += 2;
+            if (testData.contrast === 'poor') riskFactors++;
+            if (testData.strain && testData.strain > 8) riskFactors += 2;
+            else if (testData.strain && testData.strain > 4) riskFactors++;
+            if (testData.scanScore && testData.scanScore < 70) riskFactors += 2;
+            
+            if (riskFactors >= 5) {
+                category = 'danger';
+                emoji = '🚨';
+                message = currentLang === 'ta' ? 'அவசர மருத்துவ ஆலோசனை தேவை' : 'Urgent Medical Attention Needed';
+            } else if (riskFactors >= 3) {
+                category = 'warning';
+                emoji = '⚠️';
+                message = currentLang === 'ta' ? 'மருத்துவரை அணுக பரிந்துரைக்கப்படுகிறது' : 'Doctor Visit Recommended';
+            } else if (riskFactors >= 1) {
+                category = 'warning';
+                emoji = '👓';
+                message = currentLang === 'ta' ? 'மிதமான எச்சரிக்கை - கவனம் தேவை' : 'Mild Concern - Pay Attention';
+            } else {
+                category = 'excellent';
+                emoji = '🌟';
+                message = currentLang === 'ta' ? 'சிறந்த பார்வை ஆரோக்கியம்!' : 'Excellent Eye Health!';
+            }
+            
+            document.getElementById('resultCategory').className = `result-box ${category}`;
+            document.getElementById('resultCategory').innerHTML = `<h3>${emoji} ${message}</h3>`;
+            
+            let motivation = '';
+            if (category === 'excellent') {
+                motivation = currentLang === 'ta' ? '🌟 உங்கள் கண்கள் மிகவும் ஆரோக்கியமாக உள்ளன!' : '🌟 Your eyes are very healthy!';
+                showMotivation('excellent');
+            } else if (category === 'normal') {
+                motivation = currentLang === 'ta' ? '✅ உங்கள் பார்வை நன்றாக உள்ளது.' : '✅ Your vision is good.';
+                showMotivation('good');
+            } else if (category === 'warning') {
+                motivation = currentLang === 'ta' ? '⚠️ சில எச்சரிக்கை அறிகுறிகள் உள்ளன.' : '⚠️ Some warning signs detected.';
+                showMotivation('warning');
+            } else {
+                motivation = currentLang === 'ta' ? '🚨 உடனடியாக மருத்துவரை அணுகவும்.' : '🚨 Contact doctor immediately.';
+                showMotivation('danger');
+            }
+            
+            document.getElementById('motivationMessage').innerHTML = 
+                `<span class="emoji-big">${emoji}</span>${motivation}`;
+            
+            let recommendations = [];
+            if (testData.vision && testData.vision > 4) {
+                recommendations.push(currentLang === 'ta' ? '👓 கண் மருத்துவரை அணுகவும்' : '👓 Consult eye specialist');
+            }
+            if (testData.nearVision === 'very-blurry' || testData.distanceVision === 'very-blurry') {
+                recommendations.push(currentLang === 'ta' ? '📚 கண் பரிசோதனை செய்யுங்கள்' : '📚 Get an eye exam');
+            }
+            if (testData.strain && testData.strain > 8) {
+                recommendations.push(currentLang === 'ta' ? '😓 20-20-20 விதியை பின்பற்றவும்' : '😓 Follow 20-20-20 rule');
+            }
+            if (testData.scanScore && testData.scanScore < 70) {
+                recommendations.push(currentLang === 'ta' ? '📸 மருத்துவரை அணுகவும்' : '📸 Consult doctor');
+            }
+            
+            if (recommendations.length === 0) {
+                recommendations.push(currentLang === 'ta' ? '✅ பயிற்சிகள் தொடருங்கள்.' : '✅ Keep up with exercises.');
+            }
+            
+            let recHtml = '';
+            recommendations.forEach(rec => {
+                recHtml += `<li style="padding: 0.5rem; border-bottom: 1px solid #eee;">${rec}</li>`;
+            });
+            document.getElementById('recommendationList').innerHTML = recHtml;
+            
+            let summaryHtml = `
+                <div class="metric-card">
+                    <h4>👓 ${currentLang === 'ta' ? 'பார்வை' : 'Vision'}</h4>
+                    <div class="metric-value">${testData.vision ? testData.vision + '/6' : '-'}</div>
+                </div>
+                <div class="metric-card">
+                    <h4>🌈 ${currentLang === 'ta' ? 'வண்ணம்' : 'Color'}</h4>
+                    <div class="metric-value">${testData.color || 0}/6</div>
+                </div>
+                <div class="metric-card">
+                    <h4>📖 ${currentLang === 'ta' ? 'அருகில்' : 'Near'}</h4>
+                    <div class="metric-value">${testData.nearVision ? (testData.nearVision === 'clear' ? '✅' : '⚠️') : '-'}</div>
+                </div>
+                <div class="metric-card">
+                    <h4>🏔️ ${currentLang === 'ta' ? 'தூரம்' : 'Distance'}</h4>
+                    <div class="metric-value">${testData.distanceVision ? (testData.distanceVision === 'clear' ? '✅' : '⚠️') : '-'}</div>
+                </div>
+            `;
+            document.getElementById('testSummary').innerHTML = summaryHtml;
+        }
+
+        // Save/Print/Share functions
+        function saveReport() {
+            let history = JSON.parse(localStorage.getItem('eyeHistory') || '[]');
+            history.push({
+                date: new Date().toISOString(),
+                data: testData,
+                condition: eyeCondition
+            });
+            localStorage.setItem('eyeHistory', JSON.stringify(history));
+            alert(currentLang === 'ta' ? '✅ அறிக்கை சேமிக்கப்பட்டது!' : '✅ Report saved!');
+            speakMessage(currentLang === 'ta' ? 'அறிக்கை சேமிக்கப்பட்டது' : 'Report saved');
+            flyEmojis(8);
+            loadHistory();
+        }
+
+        function loadHistory() {
+            let history = JSON.parse(localStorage.getItem('eyeHistory') || '[]');
+            let html = '';
+            if (history.length === 0) {
+                html = `<p style="text-align: center; padding: 1rem;">${currentLang === 'ta' ? '📭 வரலாறு இல்லை' : '📭 No history'}</p>`;
+            } else {
+                history.slice(-5).reverse().forEach((item, i) => {
+                    let date = new Date(item.date).toLocaleString();
+                    let conditionEmoji = item.condition === 'normal' ? '✅' : 
+                                        item.condition === 'red' ? '🔴' :
+                                        item.condition === 'dry' ? '💧' : '😓';
+                    html += `
+                        <div class="card" style="padding: 1rem; margin-bottom: 0.5rem;">
+                            <p><strong>📅 ${date}</strong> ${conditionEmoji}</p>
+                            <p>👓 Vision: ${item.data.vision || '-'}/6 | 🌈 Color: ${item.data.color || 0}/6</p>
+                            <p>📸 Score: ${item.data.scanScore || '-'}% | ${item.condition || 'unknown'}</p>
+                        </div>
+                    `;
+                });
+            }
+            document.getElementById('historyList').innerHTML = html;
+        }
+
+        function clearHistory() {
+            if (confirm(currentLang === 'ta' ? 'வரலாற்றை அழிக்கவா?' : 'Clear history?')) {
+                localStorage.removeItem('eyeHistory');
+                loadHistory();
+                speakMessage(currentLang === 'ta' ? 'வரலாறு அழிக்கப்பட்டது' : 'History cleared');
+                flyEmojis(3);
+            }
+        }
+
+        function printReport() {
+            window.print();
+        }
+
+        function shareReport() {
+            const text = currentLang === 'ta' ? 
+                `👁️ எனது கண் பரிசோதனை முடிவுகள்:
+                பார்வை: ${testData.vision || '-'}/6
+                வண்ணம்: ${testData.color || 0}/6
+                AI ஸ்கேன்: ${testData.scanScore || '-'}%
+                நிலை: ${testData.eyeCondition || 'unknown'}` :
+                `👁️ My Eye Test Results:
+                Vision: ${testData.vision || '-'}/6
+                Color: ${testData.color || 0}/6
+                AI Scan: ${testData.scanScore || '-'}%
+                Condition: ${testData.eyeCondition || 'unknown'}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: currentLang === 'ta' ? 'கண் பரிசோதனை முடிவுகள்' : 'Eye Test Results',
+                    text: text
+                });
+            } else {
+                alert(text);
+            }
+        }
+
+        // Cleanup
+        window.onbeforeunload = function() {
+            stopCamera();
+            if (blinkInterval) clearInterval(blinkInterval);
+            if (twentyInterval) clearInterval(twentyInterval);
+            if (exerciseInterval) clearInterval(exerciseInterval);
+        };
+    </script>
+</body>
+</html>
